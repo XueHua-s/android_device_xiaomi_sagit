@@ -24,3 +24,29 @@ prebuilt_etc {
     filename: "thermal-engine.conf",
     relative_install_path: "sagit/game",
 }
+
+// QTI links the selected mode extension into the actual AIDL power service.
+cc_library_static {
+    name: "libpower_sagit",
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+    srcs: ["game-mode.cpp"],
+    cpp_std: "c++17",
+    shared_libs: ["libbinder_ndk", "liblog"],
+}
+
+cc_binary {
+    name: "sagit-game",
+    vendor: true,
+    srcs: ["game.cpp"],
+    init_rc: ["sagit-game.rc"],
+    cpp_std: "c++17",
+    shared_libs: ["libjson", "liblog"],
+}
+
+prebuilt_etc {
+    name: "sagit-powerhint.json",
+    vendor: true,
+    src: "powerhint.json",
+    filename: "powerhint.json",
+}

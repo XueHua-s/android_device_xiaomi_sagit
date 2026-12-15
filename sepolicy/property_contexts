@@ -1,1 +1,4 @@
 vendor.sagit.thermal.game_until_ms  u:object_r:vendor_sagit_thermal_prop:s0 exact uint
+vendor.sagit.game.active            u:object_r:vendor_sagit_game_prop:s0 exact string
+vendor.sagit.game.snapshot          u:object_r:vendor_sagit_game_snapshot_prop:s0 exact string
+vendor.sagit.game.ufs               u:object_r:vendor_sagit_game_ufs_prop:s0 exact uint

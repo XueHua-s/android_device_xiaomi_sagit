@@ -1,0 +1,26 @@
+# Normal Android boots only, after the board's daily queue settings.
+service vendor.sagit-game /vendor/bin/sagit-game
+    class late_start
+    user root
+    group root
+    capabilities
+    disabled
+    onrestart write /sys/block/sda/queue/read_ahead_kb 128
+    onrestart write /sys/block/sde/queue/read_ahead_kb 128
+
+on property:sys.boot_completed=1
+    start vendor.sagit-game
+
+# Use the same UFS LUNs as init.target.rc. Only these three fixed values
+# can reach vendor_init, and no daemon gains access to arbitrary block nodes.
+on property:vendor.sagit.game.ufs=128
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sde/queue/read_ahead_kb 128
+
+on property:vendor.sagit.game.ufs=256
+    write /sys/block/sda/queue/read_ahead_kb 256
+    write /sys/block/sde/queue/read_ahead_kb 256
+
+on property:vendor.sagit.game.ufs=512
+    write /sys/block/sda/queue/read_ahead_kb 512
+    write /sys/block/sde/queue/read_ahead_kb 512

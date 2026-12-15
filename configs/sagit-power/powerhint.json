@@ -1,0 +1,32 @@
+{
+  "balanced": {
+    "topAppBoost": 12,
+    "backgroundBoost": -35,
+    "backgroundCpuMask": 3,
+    "gameThermal": true,
+    "disableIdler": true,
+    "loadingBoost": 30,
+    "loadingMs": 2500,
+    "readAheadKb": 256
+  },
+  "performance": {
+    "topAppBoost": 22,
+    "backgroundBoost": -55,
+    "backgroundCpuMask": 1,
+    "gameThermal": true,
+    "disableIdler": true,
+    "loadingBoost": 45,
+    "loadingMs": 4000,
+    "readAheadKb": 512
+  },
+  "battery": {
+    "topAppBoost": 6,
+    "backgroundBoost": -40,
+    "backgroundCpuMask": 3,
+    "gameThermal": false,
+    "disableIdler": false,
+    "loadingBoost": 15,
+    "loadingMs": 1000,
+    "readAheadKb": 256
+  }
+}

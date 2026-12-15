@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">游戏模式</string>
+    <string name="summary">性能、省电和游戏免打扰</string>
+    <string name="back">返回</string>
+    <string name="dnd">游戏时开启免打扰</string>
+    <string name="confirm_dnd">允许在玩游戏时将通知静音吗？离开游戏后会恢复原来的通知设置。</string>
+    <string name="allow">允许</string>
+    <string name="games">为每款游戏选择模式</string>
+    <string name="loading">正在查找游戏…</string>
+    <string name="empty">暂无游戏。这里只显示系统识别为游戏且能从桌面启动的应用。</string>
+    <string name="unavailable">暂时无法使用游戏设置。</string>
+    <string name="failed">设置保存失败，请重试。</string>
+    <string name="battery">省电</string>
+    <string name="balanced">均衡</string>
+    <string name="performance">性能</string>
+    <string name="custom">自定义</string>
+    <string name="game_summary">%1$s · %2$s</string>
+</resources>

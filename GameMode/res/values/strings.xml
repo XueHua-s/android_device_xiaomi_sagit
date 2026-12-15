@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Game mode</string>
+    <string name="summary">Performance, battery use and Do Not Disturb</string>
+    <string name="back">Back</string>
+    <string name="dnd">Do Not Disturb while gaming</string>
+    <string name="confirm_dnd">Allow games to silence notifications while you play? Your usual notification settings return when you leave the game.</string>
+    <string name="allow">Allow</string>
+    <string name="games">Choose a mode for each game</string>
+    <string name="loading">Finding games…</string>
+    <string name="empty">No games found. Games appear here when Android recognizes them as games and they can be opened from the launcher.</string>
+    <string name="unavailable">Game settings are unavailable.</string>
+    <string name="failed">Could not save this setting. Please try again.</string>
+    <string name="battery">Battery saver</string>
+    <string name="balanced">Balanced</string>
+    <string name="performance">Performance</string>
+    <string name="custom">Custom</string>
+    <string name="game_summary">%1$s · %2$s</string>
+</resources>

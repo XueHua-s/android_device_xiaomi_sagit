@@ -41,6 +41,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # The matching logd patch limits verbose/debug MAIN messages per app UID.
 PRODUCT_SYSTEM_PROPERTIES += ro.logd.debug_rate=120
 
+# Enable the sagit policy in GameManagerService.
+PRODUCT_SYSTEM_PROPERTIES += ro.sagit.game.enabled=true
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)

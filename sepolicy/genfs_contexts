@@ -1,3 +1,5 @@
 # Match the Qualcomm thermal labels even before /sys/class is restored.
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /module/sagit_thermal_vote/parameters/big_max_khz u:object_r:vendor_sysfs_sagit_thermal_vote:s0
+genfscon sysfs /module/adreno_idler/parameters/adreno_idler_active u:object_r:vendor_sysfs_sagit_idler:s0
+genfscon sysfs /module/sagit_game_vote/parameters/loading_ms u:object_r:vendor_sysfs_sagit_loading:s0

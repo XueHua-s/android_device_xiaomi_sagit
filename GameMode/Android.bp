@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+android_app {
+    name: "SagitGameMode",
+    srcs: ["src/**/*.java"],
+    sdk_version: "system_current",
+    product_specific: true,
+    privileged: true,
+    privapp_allowlist: "privapp-permissions.xml",
+}
