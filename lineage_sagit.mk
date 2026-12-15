@@ -14,6 +14,15 @@
 # limitations under the License.
 #
 
+# Keep Pixel core apps and Play services on the fixed 5 GiB system partition.
+# The sagit GMS patch makes the separately installable apps optional.
+SAGIT_MINIMAL_GMS := true
+WITH_GMS_AICORE := false
+TARGET_FACE_UNLOCK_SUPPORTED := false
+TARGET_SUPPORTS_QUICK_TAP := false
+PRODUCT_COMPRESSED_APEX := true
+PRODUCT_DEFAULT_APEX_PAYLOAD_TYPE := ext4
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
@@ -21,8 +30,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from sagit device
 $(call inherit-product, device/xiaomi/sagit/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# PixelOS includes Lineage's mini phone product, Pixel Launcher and GMS.
+$(call inherit-product, vendor/custom/config/common_mini_phone.mk)
 
 PRODUCT_NAME := lineage_sagit
 PRODUCT_DEVICE := sagit
