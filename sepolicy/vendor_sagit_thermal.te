@@ -1,0 +1,14 @@
+type vendor_sagit_thermal, domain;
+type vendor_sagit_thermal_exec, exec_type, vendor_file_type, file_type;
+type vendor_sysfs_sagit_thermal_vote, sysfs_type, fs_type;
+
+init_daemon_domain(vendor_sagit_thermal)
+
+# Read the lease and sensor files. The device service cannot extend a lease.
+get_prop(vendor_sagit_thermal, vendor_sagit_thermal_prop)
+allow vendor_sagit_thermal sysfs_thermal:dir { getattr open read search };
+allow vendor_sagit_thermal sysfs_thermal:lnk_file { getattr read };
+allow vendor_sagit_thermal sysfs_thermal:file { getattr open read };
+
+# The only sysfs write is the kernel's limit on the big cluster.
+allow vendor_sagit_thermal vendor_sysfs_sagit_thermal_vote:file { open write };

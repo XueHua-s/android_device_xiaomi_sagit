@@ -1,0 +1,7 @@
+# A supplemental cap for normal Android boots only. The factory thermal
+# engine starts independently, including on the charger path.
+service vendor.sagit-thermal /vendor/bin/sagit-thermal
+    class late_start
+    user root
+    group root
+    capabilities

@@ -38,6 +38,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
     pm.dexopt.boot-after-ota=speed-profile \
     pm.dexopt.boot-after-mainline-update=speed-profile
 
+# The matching logd patch limits verbose/debug MAIN messages per app UID.
+PRODUCT_SYSTEM_PROPERTIES += ro.logd.debug_rate=120
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)

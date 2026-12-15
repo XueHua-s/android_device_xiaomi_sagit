@@ -48,6 +48,28 @@ mobile data and fingerprint enrollment on hardware. The legacy mapper
 and ION settings keep the existing Adreno stack. Vulkan remains available
 to apps independently of the SurfaceFlinger backend.
 
+### Graphics checks on seventeen-tuned
+
+The Adreno 540 libraries come from the LineageOS `dumpling`
+`QKQ1.191014.012` set in `msm8998-common/proprietary-files.txt`.
+TheMuppets supplies 32-bit and 64-bit EGL/GLES and a 64-bit Vulkan HAL.
+After syncing the sources on Linux, verify the 40 pinned graphics files
+from the Android source root before building.
+
+```sh
+awk -F'|' '/^# Graphics - from dumpling/ {gpu=1}
+    /^# Graphics firmware/ {gpu=0}
+    gpu && NF==2 {sub(/;.*/, "", $1)
+        print $2 "  vendor/xiaomi/msm8998-common/proprietary/" $1}' \
+    device/xiaomi/msm8998-common/proprietary-files.txt | sha1sum --check
+```
+
+For both 60 Hz panels, check the app/SF phase pairs in
+`adb shell dumpsys SurfaceFlinger`. Expect 2/6 ms for normal composition,
+1.5/1.5 ms for early composition and 2/3 ms for early GL. Compare frame
+timelines on hardware against the bring-up build. The existing clock and
+CPR tables end at 650 MHz on v1 and 710 MHz on v2/v2.1.
+
 ## Device specifications
 
 Basic   | Spec Sheet

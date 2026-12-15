@@ -48,6 +48,12 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,XIAOMI_TOUCH,KEY_DISABLER_CONTROL_PATH,/proc/touchpanel/capacitive_keys_enable)
 $(call soong_config_set,XIAOMI_TOUCH,KEY_SWAPPER_CONTROL_PATH,/proc/touchpanel/reversed_keys_enable)
 
+# Supplemental CPU limits. Keep the vendor thermal engine and its files.
+PRODUCT_PACKAGES += \
+    sagit-thermal \
+    sagit-thermal-daily.conf \
+    sagit-thermal-game.conf
+
 # Wifi
 PRODUCT_PACKAGES += \
     SagitWifiOverlay

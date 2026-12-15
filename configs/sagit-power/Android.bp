@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "sagit-thermal",
+    vendor: true,
+    srcs: ["thermal.cpp"],
+    init_rc: ["sagit-thermal.rc"],
+    cpp_std: "c++17",
+    shared_libs: ["liblog"],
+}
+
+prebuilt_etc {
+    name: "sagit-thermal-daily.conf",
+    vendor: true,
+    src: "daily/thermal-engine.conf",
+    filename: "thermal-engine.conf",
+    relative_install_path: "sagit/daily",
+}
+
+prebuilt_etc {
+    name: "sagit-thermal-game.conf",
+    vendor: true,
+    src: "game/thermal-engine.conf",
+    filename: "thermal-engine.conf",
+    relative_install_path: "sagit/game",
+}

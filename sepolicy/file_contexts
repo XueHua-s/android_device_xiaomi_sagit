@@ -3,3 +3,6 @@
 
 # Lineage hardware
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch-service\.xiaomi       u:object_r:hal_lineage_touch_default_exec:s0
+
+# Supplemental thermal limits
+/(vendor|system/vendor)/bin/sagit-thermal                     u:object_r:vendor_sagit_thermal_exec:s0
