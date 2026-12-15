@@ -23,6 +23,21 @@ TARGET_SUPPORTS_QUICK_TAP := false
 PRODUCT_COMPRESSED_APEX := true
 PRODUCT_DEFAULT_APEX_PAYLOAD_TYPE := ext4
 
+# Keep the Lineage SystemUI speed override out of this profile-guided build.
+SAGIT_PROFILE_GUIDED_DEXPREOPT := true
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed-profile
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+
+# Align on-device ART recompilation with the build-time defaults. ART falls
+# back to verify when an app has no usable profile, then learns from usage.
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.systemuicompilerfilter=speed-profile \
+    dalvik.vm.systemservercompilerfilter=speed-profile
+PRODUCT_SYSTEM_PROPERTIES += \
+    pm.dexopt.first-boot=speed-profile \
+    pm.dexopt.boot-after-ota=speed-profile \
+    pm.dexopt.boot-after-mainline-update=speed-profile
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)

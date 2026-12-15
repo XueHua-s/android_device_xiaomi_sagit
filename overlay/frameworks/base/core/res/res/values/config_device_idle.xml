@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Android 17 enables Cached Apps Freezer by default after probing Binder
+         and cgroup.freeze. Let users and DeviceConfig override that default.
+         A short debounce avoids freezing processes during quick app switches. -->
+    <integer name="config_defaultFreezerDebounceTimeout">5000</integer>
+
+    <!-- DeviceIdleController reads these defaults before device_idle_constants
+         and DeviceConfig overrides. Keep motion detection, upcoming alarms,
+         emergency calls and notification allowlist durations intact. -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+
+    <!-- Normal deep-idle path on battery while stationary. The initial two
+         delays total 195 s. Allow two 15 s alarm windows and up to 15 s
+         each for motion sensing and location. Coalesce the first light-idle
+         check with the first deep-idle alarm. -->
+    <integer name="device_idle_light_after_inactive_to_ms">90000</integer>
+    <integer name="device_idle_inactive_to_ms">90000</integer>
+    <integer name="device_idle_motion_inactive_to_ms">90000</integer>
+    <integer name="device_idle_idle_after_inactive_to_ms">105000</integer>
+    <integer name="device_idle_flex_time_short_ms">15000</integer>
+    <integer name="device_idle_motion_inactive_to_flex_ms">15000</integer>
+
+    <!-- Optional aggressive profile (about 1 to 3 min). Shorter intervals
+         can delay ordinary messages and background sync. To test, override
+         these device_idle_constants keys while preserving other settings:
+         inactive_to=45000,motion_inactive_to=45000,idle_after_inactive_to=45000,
+         light_after_inactive_to=45000. Remove the overrides to restore defaults. -->
+</resources>
